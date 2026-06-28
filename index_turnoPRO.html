@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turno Pro - Gestión de Turnos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',600:'#2563eb',700:'#1d4ed8',800:'#1e40af'},
+                        secondary: '#0F172A',
+                    },
+                    fontFamily: { sans: ['Inter','sans-serif'], display: ['Poppins','sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased bg-white">
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm' : 'bg-white/80 backdrop-blur-md border-b border-gray-100'}`}>
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center">
+            <span className="text-white font-bold text-sm">TP</span>
+          </div>
+          <span className="font-display font-bold text-xl text-secondary">Turno Pro</span>
+        </div>
+        <div className="hidden md:flex items-center gap-8">
+          <a href="#features" className="text-sm text-gray-600 hover:text-primary-600">Funciones</a>
+          <a href="#pricing" className="text-sm text-gray-600 hover:text-primary-600">Precios</a>
+          <a href="#testimonials" className="text-sm text-gray-600 hover:text-primary-600">Testimonios</a>
+          <a href="#faq" className="text-sm text-gray-600 hover:text-primary-600">FAQ</a>
+        </div>
+        <div className="flex items-center gap-3">
+          <a href="#" className="text-sm font-medium text-gray-700 hover:text-primary-600 hidden md:inline">Iniciar sesión</a>
+          <a href="#" className="bg-primary-600 hover:bg-primary-700 text-white font-medium px-4 py-2 rounded-lg text-sm">Registrar negocio</a>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="pt-28 pb-20 px-6 bg-gradient-to-b from-blue-50/50 to-white">
+      <div className="max-w-7xl mx-auto text-center">
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-50 text-primary-600 rounded-full text-sm font-medium mb-6 border border-blue-100">
+          🚀 La plataforma #1 de gestión de turnos en LATAM
+        </span>
+        <h1 className="text-5xl md:text-7xl font-display font-bold text-secondary leading-tight max-w-4xl mx-auto">
+          Agenda turnos sin <span className="text-primary-600">esfuerzo</span>
+        </h1>
+        <p className="mt-6 text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed">
+          Turno Pro automatiza la gestión de citas para tu barbería, salón, consultorio o cualquier negocio de servicios.
+        </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+          <a href="#" className="bg-primary-600 hover:bg-primary-700 text-white font-semibold px-8 py-3.5 rounded-lg text-lg shadow-lg shadow-blue-600/30 transition-all">Crear mi cuenta gratis</a>
+          <a href="#" className="text-lg font-medium text-gray-600 hover:text-primary-600 flex items-center gap-2">
+            <span className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">▶</span>Ver demo
+          </a>
+        </div>
+        <p className="mt-4 text-sm text-gray-400">Sin tarjeta de crédito • Setup en 2 minutos</p>
+        <div className="mt-16 max-w-5xl mx-auto">
+          <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-2xl p-4 md:p-8">
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-3 h-3 rounded-full bg-red-400"></div>
+                <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+                <div className="w-3 h-3 rounded-full bg-green-400"></div>
+                <span className="text-xs text-gray-400 ml-2">turnopro.co/dashboard</span>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div className="bg-blue-50 rounded-lg p-4 text-center"><p className="text-2xl font-bold text-primary-600">24</p><p className="text-xs text-gray-500">Turnos hoy</p></div>
+                <div className="bg-green-50 rounded-lg p-4 text-center"><p className="text-2xl font-bold text-green-600">$1.2M</p><p className="text-xs text-gray-500">Ingresos mes</p></div>
+                <div className="bg-teal-50 rounded-lg p-4 text-center"><p className="text-2xl font-bold text-teal-600">156</p><p className="text-xs text-gray-500">Clientes</p></div>
+                <div className="bg-purple-50 rounded-lg p-4 text-center"><p className="text-2xl font-bold text-purple-600">98%</p><p className="text-xs text-gray-500">Ocupación</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Features() {
+  const items = [
+    { emoji: '📅', title: 'Agenda inteligente', desc: 'Calendario visual con vista día, semana y mes.' },
+    { emoji: '⏰', title: 'Sin doble reserva', desc: 'Validación automática de disponibilidad.' },
+    { emoji: '📊', title: 'Reportes y métricas', desc: 'Dashboard con ingresos y ocupación en tiempo real.' },
+    { emoji: '📱', title: '100% Responsive', desc: 'Funciona perfecto en celular, tablet y PC.' },
+    { emoji: '🔒', title: 'Seguro', desc: 'Datos encriptados y acceso por roles.' },
+    { emoji: '👥', title: 'Multi-empleado', desc: 'Cada profesional con su agenda independiente.' },
+  ];
+  return (
+    <section id="features" className="py-20 px-6 bg-gray-50">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-secondary">Todo lo que necesitas</h2>
+          <p className="mt-4 text-lg text-gray-500">Herramientas profesionales para tu negocio</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {items.map((f, i) => (
+            <div key={i} className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4"><span className="text-2xl">{f.emoji}</span></div>
+              <h3 className="text-lg font-semibold text-secondary">{f.title}</h3>
+              <p className="mt-2 text-gray-500">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Pricing() {
+  const plans = [
+    { name:'Gratis', price:'0', period:'siempre', features:['2 empleados','50 turnos/mes','Calendario','Link de reservas'], cta:'Empezar gratis', popular:false },
+    { name:'Básico', price:'49.900', period:'/mes', features:['10 empleados','500 turnos/mes','Reportes PDF/Excel','Notificaciones email','Dashboard avanzado'], cta:'Comenzar prueba', popular:true },
+    { name:'Pro', price:'99.900', period:'/mes', features:['Ilimitado todo','Personalización','API acceso','Soporte 24/7','Multi-sucursal'], cta:'Contactar ventas', popular:false },
+  ];
+  return (
+    <section id="pricing" className="py-20 px-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-secondary">Planes transparentes</h2>
+          <p className="mt-4 text-lg text-gray-500">Empieza gratis, escala cuando crezcas</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-center">
+          {plans.map((p, i) => (
+            <div key={i} className={`rounded-2xl p-8 ${p.popular ? 'bg-primary-600 text-white ring-4 ring-blue-200 scale-105 shadow-xl' : 'bg-white border border-gray-200'}`}>
+              {p.popular && <span className="text-xs font-bold uppercase text-blue-200">Más popular</span>}
+              <h3 className={`text-xl font-bold mt-2 ${p.popular ? 'text-white' : 'text-secondary'}`}>{p.name}</h3>
+              <div className="mt-4">
+                <span className={`text-4xl font-bold ${p.popular ? 'text-white' : 'text-secondary'}`}>${p.price}</span>
+                <span className={`text-sm ${p.popular ? 'text-blue-200' : 'text-gray-500'}`}> COP {p.period}</span>
+              </div>
+              <ul className="mt-6 space-y-3">
+                {p.features.map((f, j) => (
+                  <li key={j} className={`flex items-center gap-2 text-sm ${p.popular ? 'text-blue-100' : 'text-gray-600'}`}>
+                    <span className={p.popular ? 'text-blue-200' : 'text-green-500'}>✓</span> {f}
+                  </li>
+                ))}
+              </ul>
+              <a href="#" className={`block w-full text-center mt-8 py-3 rounded-lg font-semibold ${p.popular ? 'bg-white text-primary-600' : 'bg-primary-600 text-white hover:bg-primary-700'}`}>{p.cta}</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  const items = [
+    { name:'Carlos M.', biz:'Barbería Elite', text:'Pasé de una libreta a tener todo organizado. Mis clientes agendan solos.' },
+    { name:'María L.', biz:'Estética Bella', text:'El calendario es increíble. Los reportes me ayudan a tomar decisiones.' },
+    { name:'Dr. Andrés R.', biz:'Consultorio Dental', text:'Las cancelaciones bajaron un 70% con los recordatorios automáticos.' },
+  ];
+  return (
+    <section id="testimonials" className="py-20 px-6 bg-gray-50">
+      <div className="max-w-7xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-display font-bold text-secondary text-center mb-16">Lo que dicen nuestros clientes</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {items.map((t, i) => (
+            <div key={i} className="bg-white rounded-2xl p-6 shadow-sm">
+              <p className="text-yellow-400 mb-2">★★★★★</p>
+              <p className="text-gray-600 italic">"{t.text}"</p>
+              <div className="mt-4 flex items-center gap-3 pt-4 border-t border-gray-100">
+                <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center"><span className="text-primary-600 font-bold">{t.name[0]}</span></div>
+                <div><p className="font-semibold text-secondary text-sm">{t.name}</p><p className="text-xs text-gray-500">{t.biz}</p></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FAQ() {
+  const [open, setOpen] = useState(null);
+  const items = [
+    { q:'¿Puedo probar gratis?', a:'Sí, el plan Gratis es para siempre con 2 empleados y 50 turnos al mes.' },
+    { q:'¿Necesito instalar algo?', a:'No. Funciona 100% en la nube desde cualquier navegador.' },
+    { q:'¿Mis clientes necesitan cuenta?', a:'No, pueden agendar solo con nombre y teléfono.' },
+    { q:'¿Puedo cambiar de plan?', a:'Sí, en cualquier momento desde tu panel.' },
+  ];
+  return (
+    <section id="faq" className="py-20 px-6">
+      <div className="max-w-3xl mx-auto">
+        <h2 className="text-3xl font-display font-bold text-secondary text-center mb-12">Preguntas frecuentes</h2>
+        <div className="space-y-3">
+          {items.map((f, i) => (
+            <div key={i} className="border border-gray-200 rounded-xl overflow-hidden">
+              <button onClick={() => setOpen(open === i ? null : i)} className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-gray-50">
+                <span className="font-medium text-secondary">{f.q}</span>
+                <span className="text-gray-400 text-xl">{open === i ? '−' : '+'}</span>
+              </button>
+              {open === i && <div className="px-6 pb-4 text-gray-500 text-sm">{f.a}</div>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <div>
+      <section className="py-20 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-12 shadow-2xl">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-white">Empieza a gestionar tus turnos hoy</h2>
+            <p className="mt-4 text-lg text-blue-200">Únete a +500 negocios que ya usan Turno Pro</p>
+            <a href="#" className="inline-block mt-8 bg-white text-primary-600 font-bold px-8 py-4 rounded-xl text-lg hover:bg-blue-50 shadow-lg">Crear cuenta gratis →</a>
+          </div>
+        </div>
+      </section>
+      <footer className="bg-gray-900 py-12 px-6">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center"><span className="text-white font-bold text-sm">TP</span></div>
+            <span className="font-display font-bold text-lg text-white">Turno Pro</span>
+          </div>
+          <p className="text-gray-400 text-sm">© 2024 Turno Pro. Todos los derechos reservados.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <Navbar />
+      <Hero />
+      <Features />
+      <Pricing />
+      <Testimonials />
+      <FAQ />
+      <Footer />
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>
